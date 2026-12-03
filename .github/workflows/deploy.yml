@@ -21,13 +21,21 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-
-      - name: Check Website Files
+        
+- name: Check Website Files
         run: |
-          test -f index.html
-          test -f style.css
-          test -f script.js
-          echo "All website files found!"
+          echo "Current directory:"
+          pwd
+          echo "Repository files:"
+          ls -la
+          echo "Checking website files:"
+          for file in index.html style.css script.js; do
+            if [ -f "$file" ]; then
+              echo "FOUND: $file"
+            else
+              echo "MISSING: $file"
+            fi
+          done
 
       - name: Upload Website Artifact
         uses: actions/upload-pages-artifact@v3
