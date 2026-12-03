@@ -21,8 +21,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-        
-- name: Check Website Files
+
+      - name: Check Website Files
         run: |
           echo "Current directory:"
           pwd
@@ -31,9 +31,9 @@ jobs:
           echo "Checking website files:"
           for file in index.html style.css script.js; do
             if [ -f "$file" ]; then
-              echo "FOUND: $file"
+              echo "$file exists"
             else
-              echo "MISSING: $file"
+              echo "$file is missing"
             fi
           done
 
